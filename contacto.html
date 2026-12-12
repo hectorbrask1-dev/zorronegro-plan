@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-(function(){var r=document.documentElement,t=null;
+(function(){var r=document.documentElement,t=null;r.className='js';
 try{var p=new URLSearchParams(location.search).get('tema');if(p==='oscuro')t='dark';else if(p==='claro')t='light';else t=localStorage.getItem('tema');}catch(e){}
 if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
 r.setAttribute('data-theme',t);})();
@@ -21,8 +21,9 @@ r.setAttribute('data-theme',t);})();
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top wrap">
 <a class="brand" href="index.html"><span class="sq" aria-hidden="true"></span>ZORRONEGRO</a>
-<nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="identidad-visual.html">Identidad visual</a></li><li><a href="marketing-digital.html">Marketing digital</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
-<div class="acts"><button type="button" class="tema" id="tema">Tema oscuro</button><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20conversar%20sobre%20la%20marca%20de%20mi%20local">Hablemos</a></div>
+<button type="button" class="menu" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="panel"><span class="bars3" aria-hidden="true"></span></button>
+<div class="panel" id="panel"><nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="identidad-visual.html">Identidad visual</a></li><li><a href="marketing-digital.html">Marketing digital</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
+<div class="acts"><button type="button" class="tema" id="tema">Tema oscuro</button><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20conversar%20sobre%20la%20marca%20de%20mi%20local">Hablemos</a></div></div>
 </header>
 <main id="contenido">
 <section class="hero wrap" aria-labelledby="titulo" style="grid-template-columns:1fr"><div><h1 id="titulo">hablemos</h1><p class="in">Cuéntame cómo es tu local y qué necesitas. El diagnóstico de tu marca es gratis.</p></div></section>
@@ -38,6 +39,12 @@ r.setAttribute('data-theme',t);})();
 function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'Tema claro':'Tema oscuro';}
 label();
 b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);label();try{localStorage.setItem('tema',n);}catch(e){}});})();
+(function(){var m=document.getElementById('menu'),h=document.querySelector('header.top');if(!m||!h)return;
+function set(o){h.classList.toggle('open',o);m.setAttribute('aria-expanded',o?'true':'false');}
+m.addEventListener('click',function(){set(!h.classList.contains('open'));});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);m.focus();}});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>1099)set(false);});})();
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim();};var t='Hola, soy '+g('n')+(g('l')?' ('+g('l')+')':'')+'. '+g('m');window.location.href='https://wa.me/'+'56932272442'+'?text='+encodeURIComponent(t);});
 </script>
 </body>
