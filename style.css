@@ -26,7 +26,7 @@ header.top{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;padding-
 .btn.out{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.dk{background:#00203F;color:#F2F2EE;border-color:#00203F}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:48px 24px 72px}
-h1{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.04em;line-height:1.02;text-transform:lowercase}
+h1{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
 .hero p.in{margin-top:20px;font-size:19px;color:var(--soft);max-width:560px}
 .hero .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .art{display:flex;justify-content:center;align-items:center;gap:20px}
@@ -37,13 +37,13 @@ h1{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.04em;line-hei
 .art svg{display:block;width:min(100%,380px);height:auto}
 .c1{fill:var(--orange)}.c2{fill:var(--peach)}.c3{fill:var(--teal)}.c4{fill:var(--ink)}
 .sec{padding:64px 24px 8px}
-h2{font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.08;text-transform:lowercase;margin-bottom:12px}
+h2{font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.08;margin-bottom:12px}
 .lead{color:var(--soft);max-width:620px;margin-bottom:28px}
 .tag{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin-bottom:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
 .card{background:var(--alt);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;align-items:flex-start}
 .n{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--orange);color:#00203F;font-family:'Bebas Neue',Arial,sans-serif;font-size:32px;line-height:1;margin-bottom:18px}
-.card h3{font-size:26px;font-weight:700;letter-spacing:-.02em;text-transform:lowercase;line-height:1.15;margin-bottom:10px}
+.card h3{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
 .card p{color:var(--ink)}
 .card .go{margin-top:auto;padding-top:18px;font-weight:700}
 .num{font-family:'Bebas Neue',Arial,sans-serif;font-size:clamp(52px,12vw,72px);line-height:1;letter-spacing:.01em;display:block;margin-top:8px}
@@ -70,7 +70,7 @@ h2{font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:-.04em;line-hei
 .diag h2{color:#00203F}
 .diag p{max-width:620px;margin-bottom:24px;font-size:19px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
-.steps h3{font-size:24px;font-weight:700;letter-spacing:-.02em;text-transform:lowercase;margin-bottom:8px}
+.steps h3{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
 .steps p{color:var(--soft)}
 details{border-top:2px solid var(--line);padding:16px 0}
 details:last-of-type{border-bottom:2px solid var(--line)}
@@ -89,7 +89,7 @@ details p{margin-top:10px;color:var(--soft);max-width:700px}
 .nota{font-size:15px;color:var(--soft);margin-top:14px}
 footer.pie{border-top:2px solid var(--line);margin-top:72px;padding:40px 0 56px}
 footer .g{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-footer .tl{font-size:24px;font-weight:700;letter-spacing:-.02em;text-transform:lowercase}
+footer .tl{font-size:24px;font-weight:700;letter-spacing:-.02em}
 footer .iso{width:88px;margin-bottom:14px}
 footer h2{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin-bottom:10px;font-weight:700}
 footer ul{list-style:none}
