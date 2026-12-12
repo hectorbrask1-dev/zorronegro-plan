@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · ZORRONEGRO</title>
+<meta name="description" content="Escríbeme por WhatsApp para conversar sobre la marca de tu cafetería o restorán. Diagnóstico gratis.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){var r=document.documentElement,t=null;
+try{var p=new URLSearchParams(location.search).get('tema');if(p==='oscuro')t='dark';else if(p==='claro')t='light';else t=localStorage.getItem('tema');}catch(e){}
+if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+r.setAttribute('data-theme',t);})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top wrap">
+<a class="brand" href="index.html"><span class="sq" aria-hidden="true"></span>ZORRONEGRO</a>
+<nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="identidad-visual.html">Identidad visual</a></li><li><a href="marketing-digital.html">Marketing digital</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
+<div class="acts"><button type="button" class="tema" id="tema">Tema oscuro</button><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20conversar%20sobre%20la%20marca%20de%20mi%20local">Hablemos</a></div>
+</header>
+<main id="contenido">
+<section class="hero wrap" aria-labelledby="titulo" style="grid-template-columns:1fr"><div><h1 id="titulo">hablemos</h1><p class="in">Cuéntame cómo es tu local y qué necesitas. El diagnóstico de tu marca es gratis.</p></div></section>
+<section class="wrap two" aria-label="Formas de contacto"><div><h2 style="font-size:clamp(28px,4vw,40px)">por whatsapp</h2><p class="lead">La forma más directa de escribirme.</p><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20el%20diagn%C3%B3stico%20gratis%20de%20la%20marca%20de%20mi%20local">Quiero mi diagnóstico gratis</a><p style="margin-top:20px">WhatsApp: <a href="https://wa.me/56932272442?text=Hola%2C%20quiero%20conversar%20sobre%20la%20marca%20de%20mi%20local">+56 9 3227 2442</a></p><p>Instagram: <a href="https://instagram.com/zorronegr0">@zorronegr0</a></p></div><form class="f" id="f"><h2 style="font-size:clamp(28px,4vw,40px)">o déjame un mensaje</h2><label for="n">Nombre</label><input id="n" name="n" autocomplete="name" required><label for="l">Tu local (Instagram o web)</label><input id="l" name="l"><label for="m">Mensaje</label><textarea id="m" name="m" required></textarea><button class="btn" type="submit">Enviar por WhatsApp</button><p class="nota">Al enviar se abre WhatsApp con tu mensaje listo. Esta página no guarda lo que escribes.</p></form></section>
+</main>
+<footer class="pie"><div class="wrap g">
+<div><div class="iso" role="img" aria-label="Isotipo de ZORRONEGRO: un zorro geométrico azul dentro de un círculo naranja"></div><p class="tl">marcas que se recuerdan</p><p>ZORRONEGRO · Héctor Rodríguez Jorquera · Santiago, Chile</p></div>
+<div><h2>Páginas</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="identidad-visual.html">Identidad visual</a></li><li><a href="marketing-digital.html">Marketing digital</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+<div><h2>Contacto</h2><ul><li><a href="https://wa.me/56932272442?text=Hola%2C%20quiero%20conversar%20sobre%20la%20marca%20de%20mi%20local">WhatsApp +56 9 3227 2442</a></li><li><a href="https://instagram.com/zorronegr0">Instagram @zorronegr0</a></li></ul><p style="margin-top:12px">Valores en pesos chilenos, IVA incluido.</p></div>
+</div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('tema');
+function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'Tema claro':'Tema oscuro';}
+label();
+b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);label();try{localStorage.setItem('tema',n);}catch(e){}});})();
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim();};var t='Hola, soy '+g('n')+(g('l')?' ('+g('l')+')':'')+'. '+g('m');window.location.href='https://wa.me/'+'56932272442'+'?text='+encodeURIComponent(t);});
+</script>
+</body>
+</html>
