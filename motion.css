@@ -1,0 +1,71 @@
+/* ===== MOVIMIENTO (solo con JS y sin "reducir movimiento") ===== */
+.intro{display:none}
+html.intro-on .intro{display:grid;place-items:center;align-content:center;gap:18px;position:fixed;inset:0;z-index:200;background:#00203F;pointer-events:none;animation:introUp .75s cubic-bezier(.76,0,.24,1) .7s forwards}
+.intro .iso{width:min(38vw,150px);animation:introIn .6s cubic-bezier(.2,.7,.2,1) both}
+.intro-t{font-weight:700;letter-spacing:.14em;font-size:15px;color:#F2F2EE;animation:introIn .6s cubic-bezier(.2,.7,.2,1) .1s both}
+@keyframes introIn{from{opacity:0;translate:0 14px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes introUp{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes vis{to{visibility:visible}}
+
+/* textos por lineas */
+.anim main h1,.anim main h2,.anim main .lead,.anim .hero p.in,.anim .band p,.anim .diag p{visibility:hidden;animation:vis 0s 2.5s forwards}
+.anim .sp{visibility:visible;animation:none}
+.ln{display:block;overflow:hidden;padding:.06em 0 .18em;margin:-.06em 0 -.18em}
+.li{display:inline-block;white-space:nowrap}
+.anim .li{transform:translateY(118%);transition:transform .85s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + var(--i,0)*.09s)}
+.anim .in .li{transform:none}
+
+/* bloques que suben y aparecen */
+.anim .rise{opacity:0;translate:0 26px;transition:opacity .7s ease calc(var(--d,0s) + var(--i,0)*.07s),translate .8s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + var(--i,0)*.07s)}
+.anim .rise.in{opacity:1;translate:0 0}
+
+/* hero: las formas reaccionan al scroll */
+@media (prefers-reduced-motion:no-preference){
+.anim .art{--p:0;--b:0s}
+html.intro-on .art{--b:.9s}
+@keyframes pop{from{opacity:0;scale:.55}}
+@keyframes grow{from{scale:1 0}}
+.anim .art svg .c1,.anim .art svg .c2,.anim .art svg .c3,.anim .art svg .c4{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .art svg .c1{animation-delay:calc(var(--b) + .05s)}
+.anim .art svg .c3{animation-delay:calc(var(--b) + .15s)}
+.anim .art svg .c2{animation-delay:calc(var(--b) + .25s)}
+.anim .art svg .c4{animation-delay:calc(var(--b) + .35s)}
+.anim .art .iso{animation:pop .8s cubic-bezier(.2,.7,.2,1) calc(var(--b) + .05s) backwards;rotate:calc(var(--p)*-14deg);translate:0 calc(var(--p)*28px)}
+.anim .art .bars i{transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.7,.2,1) calc(var(--b) + .25s) backwards}
+.anim .art .bars i:first-child{translate:0 calc(var(--p)*-22px)}
+.anim .art .bars i+i{translate:0 calc(var(--p)*30px)}
+.anim .a1 circle.c1{translate:calc(var(--p)*-12px) calc(var(--p)*40px)}
+.anim .a1 rect.c3{translate:calc(var(--p)*26px) calc(var(--p)*-36px);rotate:calc(var(--p)*6deg)}
+.anim .a1 rect.c2{translate:calc(var(--p)*34px) 0}
+.anim .a1 circle.c4{translate:calc(var(--p)*-34px) calc(var(--p)*64px);scale:calc(1 + var(--p)*.5)}
+.anim .a2 circle.c2{translate:0 calc(var(--p)*22px)}
+.anim .a2 circle.c4{translate:0 calc(var(--p)*52px)}
+.anim .a2 rect.c3{translate:calc(var(--p)*-26px) 0}
+.anim .a2 rect.c1{translate:calc(var(--p)*26px) 0}
+}
+
+/* transicion suave entre paginas */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+header.top{view-transition-name:cabecera}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+}
+
+/* galeria en franja: las piezas avanzan con el scroll y la del centro crece */
+.sec.full{padding-left:0;padding-right:0}
+.pin{max-width:1128px;margin:0 auto;padding:0 24px}
+.pin .gal-t{margin-top:28px}
+.gal-t .m{color:var(--soft)}
+.pin.is-strip{max-width:none;padding:0;height:calc(100vh + (var(--n) - 1)*56vh);height:calc(100svh + (var(--n) - 1)*56svh)}
+.is-strip .pin-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.is-strip .gal{display:contents}
+.is-strip .gal figure,.is-strip .gal-ancho{position:absolute;left:0;top:0;margin:0;transform-origin:50% 50%;will-change:transform;-webkit-backdrop-filter:none;backdrop-filter:none}
+.is-strip figure::after{content:"";position:absolute;inset:-9px;border:2px dashed var(--ink);border-radius:28px;opacity:var(--a,0);pointer-events:none}
+.is-strip figcaption{position:absolute;left:0;right:0;top:calc(100% + 24px);margin:0;padding:0;text-align:center;font-weight:600;color:var(--ink);opacity:var(--a,0)}
+.is-strip .gal-t{position:absolute;margin:0;left:24px;right:24px;top:84px;z-index:0}
+.is-strip .gal-t .m{display:block}
+.cue{position:absolute;left:50%;bottom:12px;translate:-50% 0;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--ink);pointer-events:none;z-index:20}
+.cue i{position:relative;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%}
+.cue i::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);translate:-50% -70%;rotate:45deg}
+@media (min-width:900px){.is-strip .gal-t{right:auto;width:min(280px,24vw);top:auto;bottom:calc(50% + var(--sh,230px)/2 + 28px);left:max(24px,calc((100vw - 1128px)/2 + 24px))}}
+@media print{.anim .li{transform:none!important}.anim .rise{opacity:1!important;translate:none!important}.intro{display:none!important}.pin.is-strip{height:auto!important}.is-strip .pin-in{position:static!important;height:auto!important}}
