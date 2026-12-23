@@ -175,3 +175,10 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 .two>div>p:not(.lead)>a,.more a{display:inline-block;padding:10px 0}
 .band .btn{margin-top:20px}
 @media (max-width:760px){.met.m2{grid-template-columns:1fr 1fr;gap:12px}.met.m2 div{padding:14px 14px 16px}.met.m2 b{letter-spacing:.14em}}
+.gal{column-count:2;column-gap:12px}
+.gal figure{break-inside:avoid;margin:0 0 12px;padding:10px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-sh);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.gal a{display:block;border-radius:12px}
+.gal img{display:block;width:100%;height:auto;border-radius:12px}
+.gal figcaption{font-size:15px;color:var(--soft);padding:10px 4px 2px}
+@media (min-width:900px){.gal{column-count:3;column-gap:20px}.gal figure{margin-bottom:20px}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.gal figure{-webkit-backdrop-filter:none;backdrop-filter:none}}
