@@ -11,13 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 (function(){var r=document.documentElement,t=null;r.className='js';
+try{if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){r.className='js anim';if(!sessionStorage.getItem('intro')){sessionStorage.setItem('intro','1');r.className+=' intro-on';}}}catch(e){}
 try{var p=new URLSearchParams(location.search).get('tema');if(p==='oscuro')t='dark';else if(p==='claro')t='light';else t=localStorage.getItem('tema');}catch(e){}
 if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
 r.setAttribute('data-theme',t);})();
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="iso"></div><span class="intro-t">ZORRONEGRO</span></div>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top wrap">
 <a class="brand" href="index.html"><span class="sq" aria-hidden="true"></span>ZORRONEGRO</a>
@@ -26,7 +29,7 @@ r.setAttribute('data-theme',t);})();
 <div class="acts"><button type="button" class="tema" id="tema">Tema oscuro</button><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20conversar%20sobre%20la%20marca%20de%20mi%20local">Hablemos</a></div></div>
 </header>
 <main id="contenido">
-<section class="hero wrap" aria-labelledby="titulo"><div><h1 id="titulo">Contenido para el Instagram de tu local</h1><p class="in">Contenido mensual con la identidad de tu marca: carruseles, posts, reels e historias, con calendario y textos incluidos.</p><div class="bt"><a class="btn" href="#programas">Ver programas</a><a class="btn out" href="index.html#diagnostico">Diagnóstico gratis</a></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 400 400" focusable="false"><circle class="c1" cx="200" cy="190" r="150"/><circle class="c2" cx="200" cy="190" r="100"/><circle class="c4" cx="200" cy="190" r="46"/><rect class="c3" x="40" y="356" width="150" height="22"/><rect class="c1" x="210" y="356" width="150" height="22"/></svg></div></section>
+<section class="hero wrap" aria-labelledby="titulo"><div><h1 id="titulo">Contenido para el Instagram de tu local</h1><p class="in">Contenido mensual con la identidad de tu marca: carruseles, posts, reels e historias, con calendario y textos incluidos.</p><div class="bt"><a class="btn" href="#programas">Ver programas</a><a class="btn out" href="index.html#diagnostico">Diagnóstico gratis</a></div></div><div class="art a2" aria-hidden="true"><svg viewBox="0 0 400 400" focusable="false"><circle class="c1" cx="200" cy="190" r="150"/><circle class="c2" cx="200" cy="190" r="100"/><circle class="c4" cx="200" cy="190" r="46"/><rect class="c3" x="40" y="356" width="150" height="22"/><rect class="c1" x="210" y="356" width="150" height="22"/></svg></div></section>
 <section class="sec wrap" id="programas" aria-labelledby="pg"><h2 id="pg">Programas mensuales</h2><p class="lead">Se contratan una vez terminado el pack de identidad visual.</p><div class="cards"><article class="card"><p class="tag">base</p><h3>Programa base</h3><span class="num">$290.000</span><span class="unit">Pesos chilenos · IVA incluido · por mes</span><ul><li>8 piezas al mes: carruseles, posts y 2 reels</li><li>Calendario mensual de contenido</li><li>Diseño y textos de cada pieza</li></ul><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20el%20programa%20base%20de%20contenido%20para%20mi%20local">Lo quiero</a></article><article class="card"><p class="tag">plus</p><h3>Programa plus</h3><span class="num">$490.000</span><span class="unit">Pesos chilenos · IVA incluido · por mes</span><ul><li>12 piezas al mes: carruseles, posts y 4 reels animados</li><li>Historias de Instagram</li><li>Calendario mensual de contenido</li><li>Reporte de resultados al cierre del mes</li></ul><a class="btn" href="https://wa.me/56932272442?text=Hola%2C%20quiero%20el%20programa%20plus%20de%20contenido%20para%20mi%20local">Lo quiero</a></article></div></section>
 <section class="sec wrap" aria-labelledby="fmt"><h2 id="fmt">Diseño adaptado a cada formato</h2><p class="lead">Piezas pensadas para cómo se ve hoy Instagram.</p><div class="met"><div><b>Posts y carruseles</b>Para mostrar tu oferta y explicar tu propuesta.</div><div><b>Reels</b>Videos cortos y animados, con portada propia.</div><div><b>Historias</b>Para el día a día del local.</div><div><b>Plantillas editables</b>Para que tu marca se vea igual en cada publicación.</div></div></section>
 <section class="sec wrap" aria-labelledby="que"><h2 id="que">Qué podemos publicar</h2><p class="lead">Ejemplos de contenido para un local gastronómico.</p><div class="met"><div><b>Tu oferta</b>Carta, productos y novedades.</div><div><b>Tu cocina</b>El proceso y el equipo detrás de cada plato.</div><div><b>Tus fechas</b>Promociones y días especiales.</div><div><b>Tu historia</b>Quién eres y por qué tu local es distinto.</div></div></section>
@@ -55,5 +58,6 @@ document.addEventListener('click',function(e){if(!h.contains(e.target))set(false
 window.addEventListener('resize',function(){if(window.innerWidth>1099)set(false);});})();
 var f=document.getElementById('f');f.addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim();};var t='Hola, soy '+g('n')+(g('l')?' ('+g('l')+')':'')+'. '+g('m');var b=f.querySelector('button'),o=b.textContent,s=document.getElementById('st');var back=function(){b.textContent=o;b.disabled=false;};b.textContent='Abriendo WhatsApp…';b.disabled=true;if(s)s.textContent='';setTimeout(function(){back();if(s)s.textContent='Si WhatsApp no se abrió, escríbeme directo al +56 9 3227 2442.';},4000);window.addEventListener('pageshow',back);window.location.href='https://wa.me/56932272442?text='+encodeURIComponent(t);});
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
