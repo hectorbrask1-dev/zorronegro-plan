@@ -136,4 +136,48 @@ try{
 }catch(e){
  $('.rise').forEach(function(x){x.classList.remove('rise');});
 }
+
+/* 5. zorro detras del hero: cuadros del GIF en una sola imagen (8 x 8); el logo final toma el lugar del actual */
+try{
+var fox=document.querySelector('.fox');
+if(fox){
+ var COLS=8,ROWS=8,N=57,FPS=25,CX=0.6452,CY=0.5019,CD=0.6989,sp=new Image(),gone=false;
+ r.classList.add('fox-wait');
+ function drop(){gone=true;r.classList.remove('fox-wait');if(fox.parentNode)fox.parentNode.removeChild(fox);}
+ sp.onerror=drop;
+ setTimeout(function(){if(!fox.classList.contains('on'))drop();},8000);
+ sp.onload=function(){
+  if(gone)return;
+  var t0=null;
+  function show(k){fox.style.backgroundPosition=((k%COLS)/(COLS-1)*100)+'% '+(Math.floor(k/COLS)/(ROWS-1)*100)+'%';}
+  function reveal(){r.classList.remove('fox-wait');r.classList.add('fox-land');}
+  function land(){
+   var iso=document.querySelector('.hero .art .iso');
+   try{
+    var lr=fox.getBoundingClientRect(),ir=iso.getBoundingClientRect();
+    if(!ir.width)throw 0;
+    var s=ir.width/(CD*lr.width),
+        tx=ir.left+ir.width/2-(lr.left+CX*lr.width),
+        ty=ir.top+ir.height/2-(lr.top+CY*lr.height),
+        m=new DOMMatrix(window.getComputedStyle(fox).transform);
+    fox.style.transformOrigin=(CX*100)+'% '+(CY*100)+'%';
+    fox.style.transition='transform .8s cubic-bezier(.65,0,.25,1),opacity .4s ease';
+    fox.style.transform='translate('+(m.e+tx)+'px,'+(m.f+ty)+'px) scale('+s+')';
+    setTimeout(function(){reveal();fox.style.opacity='0';},620);
+   }catch(e){reveal();fox.classList.add('out');}
+   setTimeout(function(){fox.style.display='none';},1700);
+  }
+  function step(ts){
+   if(t0===null)t0=ts;
+   var k=Math.min(N-1,Math.floor((ts-t0)/1000*FPS));
+   show(k);
+   if(k<N-1){window.requestAnimationFrame(step);}
+   else{setTimeout(land,350);}
+  }
+  show(0);fox.classList.add('on');
+  setTimeout(function(){window.requestAnimationFrame(step);},Math.round((base+0.1)*1000));
+ };
+ sp.src='img/zorro-sprite.webp';
+}
+}catch(e){r.classList.remove('fox-wait');}
 })();
