@@ -66,6 +66,14 @@ header.top{view-transition-name:cabecera}
 }
 @media (max-width:760px){.anim .fox{width:100%;top:auto;bottom:16px;transform:none}}
 
+/* pasos apilados: cada tarjeta queda pegada arriba y la siguiente la tapa (se activa con JS) */
+@media (prefers-reduced-motion:no-preference){
+.anim .steps.pila{display:block;max-width:820px}
+.anim .steps.pila>div{position:sticky;top:calc(104px + var(--k,0)*16px);min-height:210px;margin:0 0 22px;transform-origin:50% 0;will-change:transform;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(var(--glass),var(--glass)),var(--bg);filter:brightness(calc(1 - var(--c,0)*.1))}
+.anim .steps.pila>div:last-child{margin-bottom:0;filter:none}
+}
+@media print{.anim .steps.pila{display:grid}.anim .steps.pila>div{position:static!important;transform:none!important;filter:none!important;min-height:0}}
+
 /* galeria en franja: las piezas avanzan con el scroll y la del centro crece */
 .sec.full{padding-left:0;padding-right:0}
 .pin{max-width:1128px;margin:0 auto;padding:0 24px}
