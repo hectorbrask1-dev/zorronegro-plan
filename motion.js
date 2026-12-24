@@ -180,4 +180,32 @@ if(fox){
  sp.src='img/zorro-sprite.webp';
 }
 }catch(e){r.classList.remove('fox-wait');}
+
+/* 6. pasos apilados: la tarjeta tapada se achica y se oscurece un poco */
+try{
+ var stk=document.querySelector('.steps'),pc=stk?$('.steps>div'):[];
+ if(pc.length>1&&window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  stk.classList.add('pila');
+  pc.forEach(function(c,i){c.style.setProperty('--k',i);});
+  var pT=[],pTick=false;
+  function pMeasure(){pT=pc.map(function(c){return parseFloat(window.getComputedStyle(c).top)||0;});}
+  function pFrame(){
+   pTick=false;
+   var n=pc.length,p=[0],i,j;
+   for(j=1;j<n;j++){
+    var d=pc[j].getBoundingClientRect().top-pT[j];
+    p[j]=clamp(1-d/Math.max(1,pc[j-1].offsetHeight),0,1);
+   }
+   for(i=0;i<n;i++){
+    var cov=0;for(j=i+1;j<n;j++)cov+=p[j];
+    pc[i].style.transform=cov>0.002?'scale('+(1-0.04*cov).toFixed(4)+')':'';
+    pc[i].style.setProperty('--c',cov.toFixed(3));
+   }
+  }
+  function pReq(){if(!pTick){pTick=true;window.requestAnimationFrame(pFrame);}}
+  pMeasure();pFrame();
+  window.addEventListener('scroll',pReq,{passive:true});
+  window.addEventListener('resize',function(){pMeasure();pReq();});
+ }
+}catch(e){var sk=document.querySelector('.steps');if(sk)sk.classList.remove('pila');}
 })();
