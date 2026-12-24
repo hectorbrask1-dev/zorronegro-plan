@@ -51,6 +51,21 @@ header.top{view-transition-name:cabecera}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 }
 
+/* zorro detras del hero: cuadros del GIF (se ve solo con JS y sin "reducir movimiento") */
+.fox{display:none}
+@media (prefers-reduced-motion:no-preference){
+.anim .hero[data-fox]{position:relative;isolation:isolate}
+.anim .hero[data-fox]>div:not(.fox),.anim .hero[data-fox] .art{position:relative;z-index:1}
+.anim .fox{display:block;position:absolute;z-index:0;right:0;top:50%;width:min(64%,640px);aspect-ratio:448/319;transform:translateY(-50%);background:url(img/zorro-sprite.webp) 0 0/800% 800% no-repeat;pointer-events:none;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+.anim .fox.on{opacity:1;transition:opacity .35s}
+.anim .fox.out{opacity:0;transition:opacity .9s ease}
+.anim.fox-wait .hero[data-fox] .art .iso,.anim.fox-wait .hero[data-fox] .art .bars{visibility:hidden}
+.anim.fox-land .hero[data-fox] .art .iso{animation:foxLand .45s ease both}
+.anim.fox-land .hero[data-fox] .art .bars i{animation:grow .8s cubic-bezier(.2,.7,.2,1) .1s backwards}
+@keyframes foxLand{from{opacity:0}}
+}
+@media (max-width:760px){.anim .fox{width:100%;top:auto;bottom:16px;transform:none}}
+
 /* galeria en franja: las piezas avanzan con el scroll y la del centro crece */
 .sec.full{padding-left:0;padding-right:0}
 .pin{max-width:1128px;margin:0 auto;padding:0 24px}
